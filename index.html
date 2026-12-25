@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BetPot, le défi entre potes</title>
+<meta name="description" content="Défie tes amis sur un match, avec de l’argent fictif. Version de test pour Android et PC.">
+<meta property="og:title" content="BetPot, le défi entre potes">
+<meta property="og:description" content="Ouvre le lien pour voir le défi. Argent fictif, version de test.">
+<meta property="og:image" content="https://emaprogm.github.io/betpot/icon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#062b17">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="fond"><svg class="gui" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#ffd966" stroke-width=".18"><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(0.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-7.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-15.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-22.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-30.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-37.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-45.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-52.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-60.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-67.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-75.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-82.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-90.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-97.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-105.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-112.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-120.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-127.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-135.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-142.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-150.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-157.5 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-165.0 50 50)"/><ellipse cx="50" cy="50" rx="47.5" ry="15.5" transform="rotate(-172.5 50 50)"/><circle cx="50" cy="50" r="7.5"/><circle cx="50" cy="50" r="12.5"/><circle cx="50" cy="50" r="17.5"/><circle cx="50" cy="50" r="22.5"/><circle cx="50" cy="50" r="27.5"/><circle cx="50" cy="50" r="32.5"/><circle cx="50" cy="50" r="37.5"/><circle cx="50" cy="50" r="42.5"/><circle cx="50" cy="50" r="47.5"/></g></svg></div>
+<main>
+<p class="logo">Bet<i>Pot</i></p>
+
+<section id="defi" hidden>
+  <h1 id="titre"></h1>
+  <div class="billet">
+    <p class="affiche"><b id="dom"></b><span>contre</span><b id="ext"></b></p>
+    <p id="date"></p>
+    <div class="perf"></div>
+    <dl><div id="lmise"><dt>Mise, argent fictif</dt><dd id="mise"></dd></div><div><dt id="lcode">Code du défi</dt><dd id="code"></dd></div></dl>
+  </div>
+  <a class="btn" id="ouvrir" href="#">Ouvrir BetPot</a>
+  <p class="aide" id="aide">Pas encore l’application ? Installe-la ci-dessous, crée ton compte, puis reviens sur ce lien et touche « Ouvrir BetPot ».</p>
+</section>
+
+<section id="intro">
+  <h1>Défie tes potes, gagne le pot</h1>
+  <p class="chapo">Choisis un match, fais ton pronostic et envoie le lien. L’argent est entièrement fictif.</p>
+</section>
+
+<section id="tele">
+  <h2>Télécharger BetPot</h2>
+  <p id="iphone" class="note" hidden>BetPot n’existe pas encore sur iPhone. Ouvre ce lien sur un téléphone Android ou un PC Windows.</p>
+  <a class="btn2" id="android" href="telecharger/BetPot-Android.apk" download><b>Android</b><span>Android 7 ou plus · 14,8 Mo</span></a>
+  <a class="btn2" id="pc" href="telecharger/BetPot-Windows.exe" download><b>PC Windows</b><span>Windows 10 ou 11 · 2,6 Mo</span></a>
+  <p class="aide">Version 1.3.0</p>
+</section>
+
+<section>
+  <details><summary>Installer sur Android</summary><ol><li>Touche le bouton Android et accepte le téléchargement.</li><li>Ouvre le fichier téléchargé.</li><li>Si le téléphone le demande, autorise ton navigateur à installer des applications, puis reviens en arrière.</li><li>Touche « Installer ».</li></ol><p>Android prévient que l’application ne vient pas du Play Store. C’est normal pour une version de test. N’installe BetPot que depuis cette page.</p></details>
+  <details><summary>Installer sur PC</summary><ol><li>Clique sur le bouton PC et ouvre le fichier.</li><li>Si Windows affiche un écran bleu, clique sur « Informations complémentaires », puis « Exécuter quand même ».</li></ol></details>
+</section>
+
+<footer>Version de test réservée aux personnes de 18 ans ou plus. Aucun argent réel : rien ne s’achète, rien ne se retire.</footer>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
