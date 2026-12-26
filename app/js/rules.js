@@ -2,7 +2,7 @@
 // Tous les montants sont des entiers (francs congolais).
 (function(root){
 var R={};
-R.VERSION='1.3.0';R.FORMAT=1;
+R.VERSION='1.3.1';R.FORMAT=1;
 R.SITE='https://emaprogm.github.io/betpot/'; // page de téléchargement et liens de défi
 R.MIN_STAKE=100;R.MAX_STAKE=1000000;R.WITHDRAW_FEE_BPS=100;R.KYC_LIMIT=50000;R.WINDOW_MS=24*3600e3;
 R.LEVELS=[{n:'Bronze',p:0,bps:500},{n:'Argent',p:1000,bps:450},{n:'Or',p:2000,bps:400},{n:'Platine',p:5000,bps:300}];
