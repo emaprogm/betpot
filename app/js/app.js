@@ -10,21 +10,39 @@ BP.ask=function(t,p,ok,pw){return new Promise(function(res){var m=document.creat
 function route(){var h=(location.hash||'#/').slice(2).split('/').map(decodeURIComponent);return {n:h[0]||'home',a:h[1],b:h[2]}}
 function go(h,rep){if(h===location.hash){app.render(true);return}if(rep)location.replace(h);else location.hash=h}app.go=go;
 app.back=function(){if(document.querySelector('.modal')){document.querySelector('.modal [data-no]').click();return}if(stack.length>1)history.back();else go('#/home',true)};
-window.addEventListener('hashchange',function(){var h=location.hash,n=stack.length;if(n>1&&stack[n-2]===h)stack.pop();else if(app.rep){stack[n-1]=h}else stack.push(h);app.rep=false;
+window.addEventListener('hashchange',function(){var h=location.hash,n=stack.length;retour=n>1&&stack[n-2]===h;if(retour)stack.pop();else if(app.rep){stack[n-1]=h}else stack.push(h);app.rep=false;
  var r=route();if(cur&&route0.n==='notifs'&&r.n!=='notifs')readAll();if(r.n!=='pin')st.pin1=null;if(r.n!=='new-group'){st.gm=null;st.gn=undefined}route0=r;app.render(true)});
 var route0=route();
 function readAll(){var c=0;S.all('notif').forEach(function(n){if(!n.read){S.put({id:n.id,read:true},true);c++}});if(c)S.commit()}
-function rail(){var l=G.live().concat(G.next(3)).slice(0,2),m=G.engagedList().slice(0,4);return '<aside class="rail" aria-label="En bref"><div class="dark"><small>Solde disponible</small><span class="solde" style="font-size:32px;line-height:40px">'+(st.hide?'••••••':U.f(G.balance()))+'</span><div class="chips"><button class="pil" data-go="#/deposit">Déposer</button><button class="pil b" data-go="#/withdraw">Retirer</button></div></div>'+U.h2('Mes défis en cours')+(m.length?U.card(m.map(function(c){return U.row(U.ico('sword',1),X.vs(c),BP.F$(c.stake),U.ic('chev'),{go:'#/challenge/'+c.id})})):U.card(U.txt('Aucun pour l’instant.')))+U.h2('Matchs')+l.map(function(x){return U.match(x,G.state(x),'#/match/'+x.id)}).join('')+'</aside>'}
-app.render=function(fresh){if(!app.ready)return;var r=route(),n=r.n==='code'?'entercode':r.n,p;
+function rail(){var l=G.live().concat(G.next(3)).slice(0,2),m=G.playing().slice(0,4);return '<aside class="rail" aria-label="En bref"><div class="dark"><small>Solde disponible</small><span class="solde" style="font-size:32px;line-height:40px">'+(st.hide?'••••••':U.f(G.balance()))+'</span><div class="chips"><button class="pil" data-go="#/deposit">Déposer</button><button class="pil b" data-go="#/withdraw">Retirer</button></div></div>'+U.h2('Mes défis en cours')+(m.length?U.card(m.map(function(c){return U.row(U.ico('sword',1),X.vs(c),BP.F$(c.stake),U.ic('chev'),{go:'#/challenge/'+c.id})})):U.card(U.txt('Aucun pour l’instant.')))+U.h2('Matchs')+l.map(function(x){return U.match(x,G.state(x),'#/match/'+x.id)}).join('')+'</aside>'}
+// --- mise à jour douce : seuls les morceaux qui changent sont touchés, le reste de l'écran ne bouge pas
+function fondre(a,b,neuf){var i,x,A1=a.attributes,B1=b.attributes;
+ for(i=A1.length-1;i>=0;i--)if(!b.hasAttribute(A1[i].name))a.removeAttribute(A1[i].name);
+ for(i=0;i<B1.length;i++){x=B1[i];if(a.getAttribute(x.name)!==x.value){a.setAttribute(x.name,x.value);if(x.name==='value'&&a.nodeName==='INPUT'&&a.type!=='checkbox')ecrire(a,x.value)}}
+ if(a.nodeName==='TEXTAREA')return;if(a.nodeName==='SELECT'){x=a.value;if(a.innerHTML!==b.innerHTML){a.innerHTML=b.innerHTML;a.value=x;if(a.selectedIndex<0)a.selectedIndex=0}return}
+ if(a.nodeName==='INPUT'&&a.dataset.live&&a.value!==(b.getAttribute('value')||''))ecrire(a,b.getAttribute('value')||'');
+ if(neuf&&a.nodeName==='MAIN'){a.replaceChildren.apply(a,Array.prototype.slice.call(b.childNodes));return}
+ var p=a.firstChild,q=b.firstChild,s,t;while(q){t=q.nextSibling;if(!p)a.appendChild(q);else{s=p.nextSibling;if(p.nodeType!==q.nodeType||p.nodeName!==q.nodeName||(p.nodeType===1&&(p.dataset.k!==q.dataset.k||p.name!==q.name)))a.replaceChild(q,p);else if(p.nodeType===1)fondre(p,q,neuf);else if(p.nodeValue!==q.nodeValue)p.nodeValue=q.nodeValue;p=s}q=t}
+ while(p){s=p.nextSibling;p.remove();p=s}}
+// change un champ sans déplacer le curseur
+function ecrire(i,v){var d=null;if(i===document.activeElement)try{d=i.value.length-i.selectionEnd}catch(e){}i.value=v;if(d!==null)try{var p=Math.max(0,v.length-d);i.setSelectionRange(p,p)}catch(e){}}
+// le menu de gauche et la colonne de droite ne sont préparés que sur un grand écran
+var large=matchMedia('(min-width:900px)'),tresLarge=matchMedia('(min-width:1180px)');[large,tresLarge].forEach(function(q){q.addEventListener('change',function(){app.bientot()})});
+var calme=matchMedia('(prefers-reduced-motion:reduce)'),moule=document.createElement('template'),doigt=0,retour=false;
+function entrer(){var b=root.querySelector('main>.body');if(!b||!b.animate||calme.matches)return;b.animate([{opacity:.2,transform:'translateX('+(retour?-16:16)+'px)'},{opacity:1,transform:'none'}],{duration:190,easing:'cubic-bezier(.2,.7,.3,1)'})}
+// tant que le doigt est posé, l'écran ne change pas : sinon un appui pouvait se perdre ou tomber à côté
+document.addEventListener('pointerdown',function(){doigt=Date.now()},true);['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){if(doigt){doigt=0;app.bientot()}},true)});
+app.bientot=function(){if(!app.w)app.w=setTimeout(function(){app.w=0;app.render()},30)};
+app.render=function(fresh){if(!app.ready)return;if(!fresh&&doigt&&Date.now()-doigt<1500)return;var r=route(),n=r.n==='code'?'entercode':r.n,p;
  if(!S.get('profile')&&!OPEN[n]){if(BP.sync.user&&!BP.sync.fresh&&BP.sync.status!=='offline')p={html:'<div class="body">'+['60px','150px','92px','92px','200px'].map(function(h){return '<div class="sq" style="height:'+h+'"></div>'}).join('')+U.txt('Récupération de tes données…','c')+'</div>'};else if(BP.sync.user){n='signup2'}else{go('#/welcome',true);return}}
  if(!p)try{p=n==='signup2'?finish():X[n]&&!HIDE[n]?X[n](r.a,r.b):X.nf()}catch(e){console.error(e);p=U.page(U.head('BetPot'),U.big('alert','Un souci est survenu','Tes données sont intactes. Reviens à l’accueil.',1)+U.txt(String(e.message||e),'c')+U.btn('Retour à l’accueil',{go:'#/home'}))}
  var nav=p.nav,side=!p.full&&S.get('profile')&&!OPEN[n],id=side?(n==='wallet'?'wallet':/friend|group|ranking|requests/.test(n)&&n!=='friends-ch'?'friends':/tourn|champs|team/.test(n)?'tour':nav||''):'';
- var h='<div class="shell '+(nav?'nav-on ':'')+(side?'avec-rail ':'seul ')+(p.cls==='splash'?'':p.cls||'')+'">'+(side?U.side(id):'')+'<main class="'+(p.full?'plein':'')+(p.cls==='splash'?' splash':'')+'">'+p.html+'</main>'+(side?rail():'')+(nav?U.nav(nav):'')+'</div>';
- if(h===last&&!fresh)return;var a=document.activeElement,keep={},sel,y=window.scrollY,xs=[],nm=a&&root.contains(a)&&a.name,fk=!nm&&a&&root.contains(a)&&a.outerHTML.slice(0,160);if(!fresh){root.querySelectorAll('input[name],textarea[name],select[name]').forEach(function(i){keep[i.name]=[i.type==='checkbox'?i.checked:i.value,i.getAttribute('value')]});root.querySelectorAll('.scroll,.rail').forEach(function(q){xs.push([q.scrollLeft,q.scrollTop])});if(nm)try{sel=[a.selectionStart,a.selectionEnd,a.value.length]}catch(e){}}
- var et=!fresh&&root.querySelector('.err-t[role=alert]');et=et&&et.textContent;last=h;root.innerHTML=h;if(et){var ne=root.querySelector('.err-t[role=alert]');if(ne&&!ne.textContent)ne.textContent=et}
- if(fresh){window.scrollTo(0,0);var t=root.querySelector('h1,h2');document.title=(t?t.textContent+' · ':'')+'BetPot'}
- else{root.querySelectorAll('input[name],textarea[name],select[name]').forEach(function(i){var k=keep[i.name];if(!k)return;if(i.type==='checkbox')i.checked=k[0];else if(!i.dataset.live&&i.getAttribute('value')===k[1])i.value=k[0]});root.querySelectorAll('.scroll,.rail').forEach(function(q,i){if(xs[i]){q.scrollLeft=xs[i][0];q.scrollTop=xs[i][1]}});window.scrollTo(0,y);
-  if(nm){var i=root.querySelector('[name="'+nm+'"]');if(i){i.focus({preventScroll:true});if(sel&&sel[0]!==null)try{var d=i.value.length-sel[2],p2=Math.max(0,sel[1]+d);i.setSelectionRange(p2,p2)}catch(e){}}}else if(fk){var f=[].filter.call(root.querySelectorAll('button'),function(b){return b.outerHTML.slice(0,160)===fk})[0];if(f)f.focus({preventScroll:true})}}
+ var h='<div class="shell '+(nav?'nav-on ':'')+(side?'avec-rail ':'seul ')+(p.cls==='splash'?'':p.cls||'')+'">'+(side&&large.matches?U.side(id):'')+'<main class="'+(p.full?'plein':'')+(p.cls==='splash'?' splash':'')+'">'+p.html+'</main>'+(side&&tresLarge.matches?rail():'')+(nav?U.nav(nav):'')+'</div>';
+ if(h===last&&!fresh)return;var act=document.activeElement,fk=!fresh&&act&&act.nodeName==='BUTTON'&&root.contains(act)&&act.outerHTML.slice(0,160);
+ var et=!fresh&&root.querySelector('.err-t[role=alert]');et=et&&et.textContent;last=h;moule.innerHTML=h;var neuve=moule.content.firstChild;if(root.firstElementChild)fondre(root.firstElementChild,neuve,fresh);else root.appendChild(neuve);
+ if(et){var ne=root.querySelector('.err-t[role=alert]');if(ne&&!ne.textContent)ne.textContent=et}
+ if(fresh){window.scrollTo(0,0);var t=root.querySelector('main h1,main h2');document.title=(t?t.textContent+' · ':'')+'BetPot';entrer();retour=false}
+ else if(fk&&document.activeElement.outerHTML.slice(0,160)!==fk){var f=[].filter.call(root.querySelectorAll('button'),function(b){return b.outerHTML.slice(0,160)===fk})[0];if(f)f.focus({preventScroll:true})}
  var on=root.querySelector('.scroll .on');if(fresh&&on&&on.offsetLeft>260)on.parentNode.scrollLeft=on.offsetLeft-60;cur=r.n};
 function finish(){return U.page(U.head('Dernière étape'),'<form data-form="finish" class="body" style="padding:0">'+U.h2('Comment t’appelles-tu ?')+U.field('Nom complet','name','',{ph:'Laurent Dupont',max:40,cap:'words'})+'<p class="err-t" role="alert"></p><div class="sp"></div>'+U.btn('Terminer',{act:'finish'})+'</form>')}
 // --- gestes
@@ -36,11 +54,11 @@ function err(t,form){var p=root.querySelector('.err-t');if(p){p.textContent=t;p.
 function run(f,d,form,b){if(busy)return;var v={},r;if(form)form.querySelectorAll('[name]').forEach(function(i){v[i.name]=i.type==='checkbox'?i.checked:i.value.trim()});var p=root.querySelector('.err-t');if(p)p.textContent='';
  function ko(e){if(e.k==='net'&&!p){go('#/offline');return}if(e.k==='solde'){err('Solde insuffisant : il te reste '+BP.F$(G.balance())+'. Dépose un montant fictif depuis le portefeuille.');return}err(e.message||String(e))}
  try{r=f(d,v,form)}catch(e){ko(e);return}
- if(r&&r.then){busy=true;b.disabled=true;var o=b.textContent;if(b.classList.contains('btn'))b.textContent='Un instant…';r.then(function(){busy=false;app.render()},function(e){busy=false;ko(e)}).then(function(){if(b.isConnected){b.disabled=false;if(b.textContent==='Un instant…')b.textContent=o}})}else app.render()}
+ if(r&&r.then){busy=true;b.disabled=true;var o=b.textContent;if(b.classList.contains('btn'))b.textContent='Un instant…';function libre(){busy=false;if(b.isConnected){b.disabled=false;if(b.textContent==='Un instant…')b.textContent=o}}r.then(function(){libre();app.render()},function(e){libre();ko(e)})}else app.render()}
 function rep(h){app.rep=true;go(h,true)}
 function no(t){throw Error(t)}
 A.back=function(){app.back()};A.noop=function(){};
-['homeF','mt','ms','cq','cf','of','hf','nf','ch','lg','cd','mm','ss','sp','sst','rk','gm6','tp','wm','why','dw','ex','faq0','faq1','faq2','faq3','faq4'].forEach(function(k){A[k]=function(d){st[k]=d.v;st.hn=60}});
+['homeF','mt','ms','cq','cf','of','hf','nf','ch','lg','cd','mm','ss','sp','sst','rk','gm6','wm','why','dw','ex','faq0','faq1','faq2','faq3','faq4'].forEach(function(k){A[k]=function(d){st[k]=d.v;st.hn=60}});
 A.dep=function(d){st.dep=+d.v};A.wd=function(d){st.wd=+d.v};A.more=function(){st.hn=(st.hn||60)+100};
 A.hide=function(){st.hide=!st.hide;S.write('betpot:hide',st.hide)};
 function dr(){return st.draft}
@@ -87,6 +105,8 @@ A.refuse=function(d){return G.refuse(G.ch(d.id)).then(function(){BP.toast('Défi
 A.withdrawCh=function(d){return BP.ask('Retirer ton défi ?','Ta mise te revient en entier.','Retirer mon défi').then(function(y){if(y)return G.withdrawCh(G.ch(d.id))})};
 A.askCancel=function(d){return G.askCancel(G.ch(d.id),st.why||'Je me suis trompé de match').then(function(){BP.toast('Demande envoyée.');rep('#/challenge/'+d.id)})};
 A.ansCancel=function(d){return G.answerCancel(G.ch(d.id),d.v==='1').then(function(){rep('#/challenge/'+d.id)})};
+A.vu=function(d){S.put({id:'vu_'+d.id,kind:'vu'});if(route().n==='challenges'&&!G.victoires().length)st.cf='done';app.render(true)};
+A.vutout=function(){G.victoires().forEach(function(c){S.put({id:'vu_'+c.id,kind:'vu'},true)});S.commit();st.cf='done';app.render(true)};
 A.dispute=function(d){return G.dispute(G.ch(d.id),st.dw||'Le score est incorrect').then(function(){rep('#/track/'+d.id)})};
 A.decide=function(d){return G.decide(G.ch(d.id),d.v)};
 A.again=function(d){var c=G.ch(d.id),m=G.next(40).filter(function(x){return x.sport===c.match.sport&&x.startsAt>S.now()+12e4})[0],me=G.side(c)==='creator';if(!m)no('Aucun match à venir.');X.draft(m.id);Object.assign(st.draft,{stake:c.stake,type:me?c.type:'one',max:me?c.max:10,pick:me&&!/draw/.test(c.pick)?c.pick:'home'});go('#/create/'+m.id)};
@@ -94,7 +114,7 @@ A.rematch=function(d){var o=G.others(G.ch(d.id))[0];st.wanted=o&&(o.bot||S.get('
 A.challengeFriend=function(d){st.wanted=d.id;st.draft=null;go('#/choose')};
 A.challengeGroup=function(d){st.group=d.id;st.wanted='';st.draft=null;go('#/choose')};
 A.code=function(d,v){var li=lire(v.code);if(li&&li.c)v.code=li.c;var c=v.code.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==8)no('Le code contient 8 lettres ou chiffres.');if(G.ch(c)){go('#/challenge/'+c);return}if(!G.cloud())no('Aucun défi avec ce code sur cet appareil.');return BP.sync.find(c).then(function(x){if(!x)no('Aucun défi avec ce code. Vérifie chaque caractère.');go('#/challenge/'+c)})};
-A.score=function(d,v){var h=+v.h,a=+v.a,m=G.match(v.match)||(G.mine().filter(function(c){return c.match.id===v.match})[0]||{}).match;if(!/^\d+$/.test(v.h)||!/^\d+$/.test(v.a))no('Écris deux scores.');if(m&&m.sport==='basketball'&&h===a)no('Un match de basket ne finit pas à égalité.');return res(v.match,{h:h,a:a,final:true,void:false,closeAt:S.now()+(st.tp==='later'?864e5:0)}).then(function(){BP.toast('Score enregistré : '+h+' – '+a)})};
+A.score=function(d,v){var h=+v.h,a=+v.a,m=G.match(v.match)||(G.mine().filter(function(c){return c.match.id===v.match})[0]||{}).match;if(!/^\d+$/.test(v.h)||!/^\d+$/.test(v.a))no('Écris deux scores.');if(m&&m.sport==='basketball'&&h===a)no('Un match de basket ne finit pas à égalité.');return res(v.match,{h:h,a:a,final:true,void:false,closeAt:S.now()}).then(function(){BP.toast('Score enregistré : '+h+' – '+a)})};
 A.voidmatch=function(d,v){return res(v.match,{h:0,a:0,final:true,void:true,closeAt:S.now()}).then(function(){BP.toast('Match annulé, mises remboursées.')})};
 function res(id,o){if(G.cloud())return BP.sync.score(id,o);S.put(Object.assign({id:'res_'+id,kind:'result'},o));G.tick();return Promise.resolve()}
 // --- amis et groupes
@@ -138,9 +158,10 @@ function suivre(){if(suit||!app.ready)return;var l=S.read('betpot:lien',null);if
 app.recu=function(){var I=window.__TAURI_INTERNALS__;if(I&&I.invoke)I.invoke('lien_recu').then(function(u){if(u)app.lien(u)}).catch(function(){})};
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')app.recu()});
 // --- thème, horloge, démarrage
-var mq=matchMedia('(prefers-color-scheme:dark)');function theme(){var t=G.set().theme;document.documentElement.dataset.theme=t==='auto'?(mq.matches?'dark':'light'):t}app.theme=theme;mq.addEventListener('change',theme);
-var played=0;function second(){if(!app.ready)return;G.tick();suivre();theme();app.render();if(document.visibilityState==='visible')played++;if(played>=3600&&G.set().remind){played=0;BP.ask('Une heure de jeu','Tu joues depuis 60 minutes. C’est peut-être le moment de faire une pause.','Continuer')}}
-S.listeners.push(function(){clearTimeout(app.w);app.w=setTimeout(function(){app.render()},30)});
+var mq=matchMedia('(prefers-color-scheme:dark)');function theme(){var t=G.set().theme;t=t==='auto'?(mq.matches?'dark':'light'):t;if(document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t}app.theme=theme;mq.addEventListener('change',theme);
+var played=0,sec=0;function second(){if(!app.ready)return;if(document.visibilityState==='hidden'&&++sec%15)return; // en arrière-plan : une fois toutes les 15 secondes
+ G.tick();suivre();theme();app.render();if(document.visibilityState==='visible')played++;if(played>=3600&&G.set().remind){played=0;BP.ask('Une heure de jeu','Tu joues depuis 60 minutes. C’est peut-être le moment de faire une pause.','Continuer')}}
+S.listeners.push(app.bientot);
 S.open('local');theme();root.innerHTML='<div class="shell"><main class="splash plein">'+X.splash().html+'</main></div>';
 app.marges=function(){var m=window.BetpotMarges;if(!m)return;var r=document.documentElement.style;r.setProperty('--sat',m.haut()+'px');r.setProperty('--sab',m.bas()+'px')};app.marges();
 BP.sync.init().then(theme);setTimeout(function(){app.ready=true;stack=[location.hash||'#/home'];if(!location.hash)history.replaceState(null,'','#/home');route0=route();G.tick();app.render(true);app.recu();suivre();setInterval(second,1000)},/[?&]vite/.test(location.search)?0:1100);

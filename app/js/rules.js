@@ -2,9 +2,9 @@
 // Tous les montants sont des entiers (francs congolais).
 (function(root){
 var R={};
-R.VERSION='1.4.0';R.FORMAT=1;
+R.VERSION='1.5.0';R.FORMAT=1;
 R.SITE='https://emaprogm.github.io/betpot/'; // page de téléchargement et liens de défi
-R.MIN_STAKE=100;R.MAX_STAKE=1000000;R.WITHDRAW_FEE_BPS=100;R.KYC_LIMIT=50000;R.WINDOW_MS=24*3600e3;
+R.MIN_STAKE=100;R.MAX_STAKE=1000000;R.WITHDRAW_FEE_BPS=100;R.KYC_LIMIT=50000;R.WINDOW_MS=24*3600e3; // délai pour signaler un résultat, après le paiement
 R.LEVELS=[{n:'Bronze',p:0,bps:500},{n:'Argent',p:1000,bps:450},{n:'Or',p:2000,bps:400},{n:'Platine',p:5000,bps:300}];
 R.level=function(points){var l=R.LEVELS[0];R.LEVELS.forEach(function(x){if(points>=x.p)l=x});return l};
 R.part=function(amount,bps){return Math.round(amount*bps/10000)};
@@ -29,10 +29,10 @@ R.phase=function(ch,res,now){
   if(ch.dispute&&ch.dispute.status==='refunded')return 'void';
   if(res&&res.void)return 'void';
   if(!res||!res.final)return 'live';
-  if(ch.dispute&&ch.dispute.status==='open')return 'disputed';
-  if(now<res.closeAt)return 'review';
-  return 'settled'};
-R.engaged=function(p){return ['open','matched','live','review','disputed'].indexOf(p)>=0};
+  return 'settled'}; // payé dès que le résultat est connu ; un signalement se règle ensuite, par remboursement
+R.engaged=function(p){return ['open','matched','live'].indexOf(p)>=0};
+// Signaler reste possible une journée après le match (deux minutes pour un match express)
+R.canReport=function(ch,res,now){return !ch.dispute&&R.phase(ch,res,now)==='settled'&&now<ch.match.startsAt+ch.match.dur+(ch.match.fast?12e4:R.WINDOW_MS)};
 R.canCancel=function(ch,now){return ch.status==='open'&&now<ch.match.startsAt};
 // Résultat pour un joueur : 'won' | 'lost'
 R.outcome=function(ch,res,uid){var w=R.creatorWins(ch.pick,res.h,res.a);return (uid===ch.creatorId)===w?'won':'lost'};

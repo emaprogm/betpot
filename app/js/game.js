@@ -29,6 +29,12 @@ G.myId=function(c){return S.shared[c.id]?G.me():'moi'};
 G.side=function(c){var i=G.myId(c);return c.creatorId===i?'creator':(c.opponents||{})[i]?'opponent':null};
 G.res=function(c){return F.state(G.match(c.match.id)||c.match,S.now(),G.over(c.match.id))};
 G.phase=function(c){return R.phase(c,G.res(c),S.now())};
+// Match fini mais résultat officiel pas encore reçu : le défi n'est plus « en cours » pour le joueur
+G.ended=function(c){if(G.phase(c)!=='live')return false;var m=G.match(c.match.id)||c.match,s=G.res(c),n=S.now();return s.st==='finished'||n>m.startsAt+m.dur+(s.label==='Commencé'?15*M:60*M)};
+G.playing=function(){return G.engagedList().filter(function(c){return !G.ended(c)})};
+G.canReport=function(c){return R.canReport(c,G.res(c),S.now())};
+// Victoires payées depuis moins de 7 jours et pas encore fêtées, de la plus ancienne à la plus récente
+G.victoires=function(){return S.memo('victoires',function(){var n=S.now();return G.settled().filter(function(c){var p=S.get('payout_'+c.id);return p&&p.at>n-7*D&&G.outcome(c)==='won'&&!S.get('vu_'+c.id)}).reverse()},1).slice()};
 G.outcome=function(c){return R.outcome(c,G.res(c),G.myId(c))};
 G.others=function(c){var i=G.myId(c),o=[];if(c.creatorId!==i)o.push(G.person(c.creatorId,c.creatorName));for(var k in c.opponents||{})if(k!==i)o.push(G.person(k,c.opponents[k].name));return o};
 G.open=function(){var me=G.me(),n=S.now();return G.all().filter(function(c){return c.status==='open'&&!S.get('hide_'+c.id)&&(c.visibility==='public'||(c.audience||[]).indexOf(me)>=0)&&c.creatorId!==me&&c.creatorId!=='moi'&&!(c.opponents||{})[G.myId(c)]&&c.match.startsAt>n&&(c.type==='multi'?R.count(c)<c.max:!R.count(c))}).sort(function(a,b){return a.match.startsAt-b.match.startsAt})};
@@ -42,7 +48,7 @@ function move(id,type,amount,label,extra){return S.once(Object.assign({id:id,kin
 function hash(s){var h=5381,a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',o='';for(var i=0;i<s.length;i++)h=(Math.imul(h,33)^s.charCodeAt(i))>>>0;for(i=0;i<6;i++){o+=a[h%32];h=Math.floor(h/32)+i*7919}return o.slice(0,3)+'-'+o.slice(3)}
 G.notif=function(id,ic,t,s,cat,go){return S.once({id:'n_'+id,kind:'notif',ic:ic,t:t,s:s,cat:cat,go:go||'',at:S.now(),read:false})};
 G.settled=function(){return S.memo('settled',settled,1).slice()};function settled(){return G.mine().filter(function(c){return G.phase(c)==='settled'}).sort(function(a,b){return G.res(b).closeAt-G.res(a).closeAt})}
-G.points=function(){return S.all('move').reduce(function(s,m){return s+(m.type==='payout'?150:0)},0)+S.all('mark').length*50};
+G.points=function(){return S.all('move').reduce(function(s,m){return s+(m.type==='payout'?150:m.type==='reprise'?-150:0)},0)+S.all('mark').length*50};
 G.level=function(){return R.level(G.points())};
 G.stats=function(){return S.memo('stats',stats,1)};function stats(){var l=G.settled(),w=l.filter(function(c){return G.outcome(c)==='won'}),net=0,by={},streak=0,best=0,cur=0;l.forEach(function(c){var v=G.net(c);net+=v});l.slice().reverse().forEach(function(c){if(G.outcome(c)==='won'){cur++;best=Math.max(best,cur)}else cur=0});streak=cur;return {n:l.length,w:w.length,rate:l.length?Math.round(w.length*100/l.length):0,net:net,streak:streak,best:best,list:l}}
 G.net=function(c){var p=S.recs['payout_'+c.id];return G.outcome(c)==='won'?(p?p.amount-c.stake:R.payout(c,G.myId(c),G.level().bps).gets-c.stake):-c.stake};
@@ -67,7 +73,7 @@ function upd(c,o){if(c.kind==='challenge'){S.put(Object.assign({id:c.id},o));G.t
 G.withdrawCh=function(c){if(!R.canCancel(c,S.now())||R.count(c))return Promise.reject(Error('Ce défi ne peut plus être retiré.'));return upd(c,{status:'cancelled',cancelledAt:S.now()})};
 G.askCancel=function(c,why){if(!R.canCancel(c,S.now()))return Promise.reject(Error('Le match a commencé : plus d’annulation possible.'));var q={by:G.myId(c),reason:why,at:S.now(),status:'pending'};return upd(c,{cancelReq:q})};
 G.answerCancel=function(c,yes){if(!R.canCancel(c,S.now()))return Promise.reject(Error('Le match a commencé : la demande a expiré.'));return upd(c,yes?{status:'cancelled',cancelledAt:S.now(),cancelReq:Object.assign({},c.cancelReq,{status:'accepted'})}:{cancelReq:Object.assign({},c.cancelReq,{status:'refused'})})};
-G.dispute=function(c,why,note){if(G.phase(c)!=='review')return Promise.reject(Error('La période de signalement est terminée.'));return upd(c,{dispute:{by:G.myId(c),reason:why,note:note||'',at:S.now(),status:'open'}})};
+G.dispute=function(c,why,note){if(!G.canReport(c))return Promise.reject(Error('La période de signalement est terminée.'));return upd(c,{dispute:{by:G.myId(c),reason:why,note:note||'',at:S.now(),status:'open'}})};
 G.decide=function(c,st){return upd(c,{dispute:Object.assign({},c.dispute,{status:st,doneAt:S.now()})})};
 G.refuse=function(c){S.put({id:'hide_'+c.id,kind:'hide'});return Promise.resolve()};
 // --- dépôts et retraits simulés
@@ -89,6 +95,8 @@ G.tick=function(){S.rev++;var now=S.now(),before=Object.keys(S.recs).length,ch=f
   if(c.kind!=='challenge'||S.recs['stake_'+c.id]||p!=='open')stakeMove(c);
   if(p==='void'&&c.match.real&&!G.over(c.match.id)&&!(BP.sync&&BP.sync.fresh&&navigator.onLine))return; // délai dépassé : on vérifie d'abord en ligne
   if(p==='cancelled'||p==='expired'||p==='void'){if(move('refund_'+c.id,'refund',c.stake,'Remboursement · '+t,{ch:c.id})){if(p==='expired')G.notif('exp'+c.id,'clock','Défi expiré','Ta mise de '+BP.F$(c.stake)+' est remboursée','Défis',go);if(p==='void')G.notif('void'+c.id,'shield','Mise remboursée',t,'Défis',go);if(p==='cancelled'&&c.cancelReq)G.notif('can'+c.id,'undo','Défi annulé',BP.F$(c.stake)+' remboursés','Défis',go)}}
+  // remboursé après paiement (signalement accepté, match annulé) : le gain déjà versé est repris
+  if(p==='void'){var pa=S.get('payout_'+c.id);if(pa&&move('reprise_'+c.id,'reprise',-pa.amount,'Gain repris · '+t,{ch:c.id}))G.notif('rep'+c.id,'undo','Résultat annulé','Le gain est repris et ta mise est rendue · '+t,'Défis',go)}
   if(p==='settled'&&c.kind!=='challenge'&&!(BP.sync&&BP.sync.fresh))return; // on attend de savoir si un litige est ouvert
   if(p==='settled'){if(G.outcome(c)==='won'){var bps=G.level().bps,x=R.payout(c,me,bps);if(move('payout_'+c.id,'payout',x.gets,'Gain · '+t,{ch:c.id,fee:x.fee,bps:bps,pot:x.pot}))G.notif('win'+c.id,'trophy','Tu as gagné '+BP.F$(x.gets),t,'Défis','#/result/'+c.id)}else G.notif('los'+c.id,'sword','Défi perdu',t,'Défis','#/result/'+c.id)}
   if(c.creatorId===me)Object.keys(c.opponents||{}).forEach(function(k){G.notif('acc'+c.id+k,'sword',G.person(k,c.opponents[k].name).n+' a relevé ton défi',t,'Défis',go)});

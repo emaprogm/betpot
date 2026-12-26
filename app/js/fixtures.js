@@ -39,7 +39,7 @@ F.state=function(m,now,over){var s={st:'scheduled',h:0,a:0,ev:[],label:''};if(ov
  var e=now-m.startsAt;if(e<0)return s;var x=F.script(m),end=e>=m.dur,f=Math.min(1,e/m.dur);
  if(m.sport==='basketball'){var q=x.q,k=f*4,i;for(i=0;i<4;i++){var p=Math.max(0,Math.min(1,k-i));s.h+=Math.round(q[0][i]*p);s.a+=Math.round(q[1][i]*p)}s.periods=q.map(function(z){return z.slice(0,end?4:Math.floor(k))});var left=Math.max(0,(1-(k%1))*600);s.label='Q'+Math.min(4,Math.floor(k)+1)+' · '+('0'+Math.floor(left/60)).slice(-2)+':'+('0'+Math.floor(left%60)).slice(-2)}
  else{var min=m.fast?Math.floor(f*90):Math.min(90,Math.floor(e/M)<=45?Math.floor(e/M):Math.max(45,Math.floor(e/M)-18));s.min=min;s.ev=x.ev.filter(function(v){return end||v.min<=min});s.ev.forEach(function(v){v.side==='home'?s.h++:s.a++});s.label=min+"'";s.pos=x.pos;s.shots=x.shots.map(function(n){return end?n:Math.round(n*f)})}
- s.st=end?'finished':'live';if(end){s.final=true;s.label='Terminé';s.closeAt=m.startsAt+m.dur+(m.fast?2*M:24*H)}return s};
+ s.st=end?'finished':'live';if(end){s.final=true;s.label='Terminé';s.closeAt=m.startsAt+m.dur}return s};
 // --- Vrais matchs. BetPot Admin les dépose dans Firebase, un document par jour (temps universel) :
 // {i: identifiant, c: compétition, t: coup d'envoi, h et a: [clé, nom, sigle], e: état, s: [score, score]}.
 // États : 's' prévu, 'l' en cours, 'p' pause, 'f' fini, 'x' reporté ou annulé, 'q' interrompu.

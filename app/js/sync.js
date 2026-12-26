@@ -2,7 +2,7 @@
 (function(){
 var S=BP.S,R=BP.R,Y=BP.sync={status:'local',user:null,results:{},seen:{},people:{},requests:[],referrals:[],admin:false,blocked:false,fresh:false,last:0,error:''};
 var db,auth,off=[],flying=false,flyAt=0,denied=0,FV,cfg=window.BETPOT_SYNC&&BETPOT_SYNC.firebase;
-function redraw(){BP.app&&BP.app.render()}
+function redraw(){BP.app&&BP.app.bientot&&BP.app.bientot()}
 function clean(o){return JSON.parse(JSON.stringify(o))}
 function stat(){var s=!cfg||!Y.user?'local':!navigator.onLine||(flying&&Date.now()-flyAt>12e3)?'offline':Y.error?'error':!Y.fresh?'connecting':Object.keys(S.dirty).length?'pending':'ok';if(s!==Y.status){Y.status=s;redraw()}}
 Y.stat=stat;
