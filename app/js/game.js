@@ -6,7 +6,7 @@ G.BOTS=BOTS;
 G.me=function(){return BP.sync&&BP.sync.user?BP.sync.user.uid:'moi'};
 G.cloud=function(){return !!(BP.sync&&BP.sync.user)};
 G.profile=function(){return S.get('profile')||{name:'Joueur',handle:'@joueur'}};
-G.set=function(){return Object.assign({id:'settings',theme:'auto',perBet:10000,perWeek:50000,remind:true,pause3:true,vis:true,rank:true,findable:true,showGains:false,alertStart:true,alertGoals:true,methodIn:'orange'},S.get('settings')||{})};
+G.set=function(){return Object.assign({id:'settings',theme:'auto',perBet:10000,perWeek:50000,remind:true,pause3:true,vis:true,rank:true,findable:true,showGains:false,mesure:true,alertStart:true,alertGoals:true,methodIn:'orange'},S.get('settings')||{})};
 G.setting=function(o){S.put(Object.assign({id:'settings',kind:'settings'},o))};
 G.initials=function(n){var p=(n||'?').trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0][1]||''))).toUpperCase()};
 G.person=function(id,name){if(id===G.me())return {id:id,n:G.profile().name,s:G.initials(G.profile().name),c:'v',me:true};var b=BOTS[id];if(b)return {id:id,n:b[0],s:b[1],c:b[2],h:b[3],bot:true};var f=S.get('f_'+id);name=(f&&f.name)||name||'Joueur';return {id:id,n:name,s:G.initials(name),c:'vobr'[id.charCodeAt(0)%4],h:f&&f.handle}};
