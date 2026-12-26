@@ -105,8 +105,8 @@ A.refuse=function(d){return G.refuse(G.ch(d.id)).then(function(){BP.toast('Défi
 A.withdrawCh=function(d){return BP.ask('Retirer ton défi ?','Ta mise te revient en entier.','Retirer mon défi').then(function(y){if(y)return G.withdrawCh(G.ch(d.id))})};
 A.askCancel=function(d){return G.askCancel(G.ch(d.id),st.why||'Je me suis trompé de match').then(function(){BP.toast('Demande envoyée.');rep('#/challenge/'+d.id)})};
 A.ansCancel=function(d){return G.answerCancel(G.ch(d.id),d.v==='1').then(function(){rep('#/challenge/'+d.id)})};
-A.vu=function(d){S.put({id:'vu_'+d.id,kind:'vu'});if(route().n==='challenges'&&!G.victoires().length)st.cf='done';app.render(true)};
-A.vutout=function(){G.victoires().forEach(function(c){S.put({id:'vu_'+c.id,kind:'vu'},true)});S.commit();st.cf='done';app.render(true)};
+A.vu=function(d){S.put({id:'vu_'+d.id,kind:'vu'});if(route().n==='challenges'&&!G.nouveaux().length)st.cf='done';app.render(true)};
+A.vutout=function(){G.nouveaux().forEach(function(c){S.put({id:'vu_'+c.id,kind:'vu'},true)});S.commit();st.cf='done';app.render(true)};
 A.dispute=function(d){return G.dispute(G.ch(d.id),st.dw||'Le score est incorrect').then(function(){rep('#/track/'+d.id)})};
 A.decide=function(d){return G.decide(G.ch(d.id),d.v)};
 A.again=function(d){var c=G.ch(d.id),m=G.next(40).filter(function(x){return x.sport===c.match.sport&&x.startsAt>S.now()+12e4})[0],me=G.side(c)==='creator';if(!m)no('Aucun match à venir.');X.draft(m.id);Object.assign(st.draft,{stake:c.stake,type:me?c.type:'one',max:me?c.max:10,pick:me&&!/draw/.test(c.pick)?c.pick:'home'});go('#/create/'+m.id)};

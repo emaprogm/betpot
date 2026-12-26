@@ -88,6 +88,12 @@ label.info{display:flex;gap:12px;align-items:center;cursor:pointer}
 .contre{font-size:16px;line-height:22px;color:#d9f2e0;animation:monte .35s 1.25s both}.contre b{display:block;font:600 26px/34px Poppins;color:#fff;overflow-wrap:anywhere}
 .gain{font:700 40px/48px Poppins;color:var(--gold-500);animation:pouf .45s 1.5s cubic-bezier(.2,1.6,.4,1) both}.deja{color:#bfd9c5;animation:monte .3s 1.6s both}
 .apres{display:flex;flex-direction:column;gap:14px;animation:monte .3s 1.65s both}
+/* défaite : plus lent, plus terne */
+.triste{animation:none;gap:12px}.triste .ga,.triste .dr{animation:monte .5s both}.triste .mi b{color:#bfd0c5;animation:monte .5s .2s both}.triste em{display:block;transform-origin:50% 100%}.triste .flanche{animation:flanche 1.1s .7s cubic-bezier(.5,0,.3,1) both}
+.moue{width:84px;height:84px;border-radius:42px;background:rgba(255,255,255,.1);border:1px solid rgba(191,208,197,.4);color:#bfd0c5;display:grid;place-items:center;margin-top:10px;animation:monte .5s 1.1s both,dodeline 3s 1.6s ease-in-out 4}.moue .ic{width:46px;height:46px;stroke-width:1.2}
+.triste .bravo{color:#d5e2d9;font-size:42px;line-height:50px;margin-top:0;animation:affaisse .8s 1.2s ease-out both}.triste .contre{animation-delay:1.5s}.triste .gain{color:#ff9d9d;font-size:32px;line-height:40px;animation:monte .4s 1.7s both}.triste .deja{color:var(--gold-500);font-weight:600;font-size:16px;line-height:22px;animation-delay:1.95s}
+.pluie{position:absolute;left:-24px;right:-24px;top:-20px;height:420px;overflow:hidden;pointer-events:none}.pluie i{position:absolute;top:-30px;width:2px;height:22px;border-radius:1px;background:linear-gradient(rgba(160,200,230,0),rgba(160,200,230,.75));opacity:0;animation:goutte var(--t) var(--d) linear 4}
+@keyframes flanche{0%{transform:none;opacity:1}20%{transform:rotate(-5deg)}40%{transform:rotate(6deg)}to{transform:translateY(8px) rotate(17deg) scale(.92);opacity:.42}}@keyframes affaisse{from{opacity:0;transform:translateY(-34px)}60%{opacity:1;transform:none}to{opacity:1;transform:rotate(2deg) translateY(3px)}}@keyframes dodeline{50%{transform:rotate(-8deg) translateY(3px)}}@keyframes goutte{from{opacity:1;transform:none}85%{opacity:.8}to{opacity:0;transform:translateY(440px)}}
 @keyframes gauche{from{transform:translateX(-140%) rotate(-40deg)}85%{transform:translateX(26%)}to{transform:none}}@keyframes droite{from{transform:translateX(140%) rotate(40deg)}85%{transform:translateX(-26%)}to{transform:none}}
 @keyframes part{to{opacity:0;transform:scale(2.4)}}@keyframes pouf{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}@keyframes tampon{from{opacity:0;transform:scale(3) rotate(-14deg)}to{opacity:1;transform:rotate(-3deg)}}
 @keyframes monte{from{opacity:0;visibility:hidden;transform:translateY(14px)}to{opacity:1;visibility:visible;transform:none}}@keyframes eclair{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(1.7)}}@keyframes onde{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(3.4)}}
@@ -183,7 +189,7 @@ input::-ms-reveal,input::-ms-clear{display:none}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(6,43,23,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + var(--sab))}.modal>div{background:var(--fond);border-radius:28px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .banner{background:#3d3413;color:#ffe9a0;font-size:12px;line-height:16px;padding:8px 24px;text-align:center}
 .sq{background:var(--gris-fond);border-radius:8px;animation:pu 1.1s infinite alternate}@keyframes pu{to{opacity:.45}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 @media(max-width:374px){.body{padding-left:16px;padding-right:16px}.chips.scroll{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.head{padding-left:16px;padding-right:16px}.dm .c b{font-size:30px}.dm .e{width:92px}.nav{left:10px;right:10px;padding:0 8px}.solde{font-size:36px}.acc .qui b{font-size:21px}}
 /* ordinateur (proposition, non dessinée dans Figma) */
 @media(min-width:900px){

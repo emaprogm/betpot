@@ -33,8 +33,8 @@ G.phase=function(c){return R.phase(c,G.res(c),S.now())};
 G.ended=function(c){if(G.phase(c)!=='live')return false;var m=G.match(c.match.id)||c.match,s=G.res(c),n=S.now();return s.st==='finished'||n>m.startsAt+m.dur+(s.label==='Commencé'?15*M:60*M)};
 G.playing=function(){return G.engagedList().filter(function(c){return !G.ended(c)})};
 G.canReport=function(c){return R.canReport(c,G.res(c),S.now())};
-// Victoires payées depuis moins de 7 jours et pas encore fêtées, de la plus ancienne à la plus récente
-G.victoires=function(){return S.memo('victoires',function(){var n=S.now();return G.settled().filter(function(c){var p=S.get('payout_'+c.id);return p&&p.at>n-7*D&&G.outcome(c)==='won'&&!S.get('vu_'+c.id)}).reverse()},1).slice()};
+// Défis gagnés ou perdus depuis moins de 7 jours et pas encore découverts, du plus ancien au plus récent
+G.nouveaux=function(){return S.memo('nouveaux',function(){var n=S.now();return G.settled().filter(function(c){var p=S.get(G.outcome(c)==='won'?'payout_'+c.id:'n_los'+c.id);return p&&p.at>n-7*D&&!S.get('vu_'+c.id)}).reverse()},1).slice()};
 G.outcome=function(c){return R.outcome(c,G.res(c),G.myId(c))};
 G.others=function(c){var i=G.myId(c),o=[];if(c.creatorId!==i)o.push(G.person(c.creatorId,c.creatorName));for(var k in c.opponents||{})if(k!==i)o.push(G.person(k,c.opponents[k].name));return o};
 G.open=function(){var me=G.me(),n=S.now();return G.all().filter(function(c){return c.status==='open'&&!S.get('hide_'+c.id)&&(c.visibility==='public'||(c.audience||[]).indexOf(me)>=0)&&c.creatorId!==me&&c.creatorId!=='moi'&&!(c.opponents||{})[G.myId(c)]&&c.match.startsAt>n&&(c.type==='multi'?R.count(c)<c.max:!R.count(c))}).sort(function(a,b){return a.match.startsAt-b.match.startsAt})};
