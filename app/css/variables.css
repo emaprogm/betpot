@@ -1,0 +1,27 @@
+/* Variables lues dans la maquette Figma « BetPot » (mêmes noms). */
+@font-face{font-family:Poppins;font-weight:600;font-display:block;src:url(../fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:block;src:url(../fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:block;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:block;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;src:url(../fonts/poppins-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Poppins;font-weight:700;src:url(../fonts/poppins-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Inter;font-weight:400;src:url(../fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+2190-2193}
+@font-face{font-family:Inter;font-weight:600;src:url(../fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+2190-2193}
+:root{
+--green-950:#062b17;--green-900:#0f4d2a;--green-800:#0b3d22;--green-700:#17703d;--green-600:#1f8a4c;--green-200:#bdebc9;--green-100:#ddf3e4;--green-50:#f2fbf4;
+--gold-300:#ffe9a0;--gold-500:#ffd966;--gold-700:#c9971c;--gold-text:#b07f0a;
+--neutral-900:#14211a;--neutral-600:#5b6b61;--neutral-300:#c7d3cb;--neutral-200:#dce5df;--neutral-0:#fff;
+--red-600:#d64545;--red-100:#fbe4e4;--blue-600:#2d6cdf;--paper-100:#f5f3e7;
+--space-xs:4px;--space-sm:8px;--space-md:12px;--space-lg:16px;--space-xl:24px;--space-2xl:32px;
+--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:999px;
+--ombre-carte:0 8px 24px rgba(6,43,23,.12);--lueur-or:0 8px 22px rgba(245,201,74,.4);--ombre-flottant:0 12px 28px rgba(6,43,23,.35);
+--or:linear-gradient(12deg,#c9971c 0%,#f5c94a 50%,#ffefb5 100%);--or-rond:linear-gradient(35deg,#c9971c 0%,#f5c94a 50%,#ffefb5 100%);
+--vert-carte:linear-gradient(55deg,#062b17,#17703d);--vert-page:linear-gradient(83deg,#062b17,#0f4d2a);--vert-tete:linear-gradient(55deg,#062b17,#0f4d2a);
+/* rôles, changés par le mode sombre */
+--fond:var(--paper-100);--carte:#fff;--texte:var(--neutral-900);--texte2:var(--neutral-600);--titre:var(--green-900);--positif:var(--green-700);--negatif:var(--red-600);
+--ligne:var(--neutral-300);--puce-fond:#fff;--puce-bord:var(--green-200);--puce-texte:var(--green-700);--info-fond:var(--green-100);--info-texte:var(--green-700);--note-fond:var(--gold-300);--note-texte:var(--green-900);
+--gris-fond:var(--neutral-200);--gris-texte:var(--neutral-600);--lien-or:var(--gold-text);--contour:var(--green-700);
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{color-scheme:dark;
+--fond:#07190f;--carte:#10301e;--texte:#eef5f0;--texte2:#a9bfb1;--titre:#ffe9a0;--positif:#6fd897;--negatif:#ff8f8f;--ligne:#2c5a3f;--puce-fond:#10301e;--puce-bord:#2c5a3f;--puce-texte:#bdebc9;
+--info-fond:#123c25;--info-texte:#bdebc9;--note-fond:#3d3413;--note-texte:#ffe9a0;--gris-fond:#28463a;--gris-texte:#cfe0d5;--lien-or:#ffd966;--contour:#ffd966;--ombre-carte:0 8px 24px rgba(0,0,0,.35)}

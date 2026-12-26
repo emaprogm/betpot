@@ -1,0 +1,2 @@
+/* Version navigateur seulement. En dessous de 16 px, l'iPhone agrandit la page dès qu'on touche un champ. */
+@media(pointer:coarse){.field input,.field textarea,.field select{font-size:16px}}

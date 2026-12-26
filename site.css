@@ -18,6 +18,7 @@ h1{font:700 32px/40px Poppins,sans-serif;text-wrap:balance}h2{font:600 20px/28px
 dl{display:grid;gap:8px}dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}dt{color:#5b6b61}dd{margin:0;font:600 18px/26px Poppins,sans-serif;color:#17703d;white-space:nowrap}
 .btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(12deg,#c9971c,#f5c94a 50%,#ffefb5);color:#062b17;font:600 18px/26px Inter,sans-serif;padding:17px;border-radius:18px;box-shadow:0 8px 22px rgba(245,201,74,.3)}
 .btn2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;text-decoration:none;color:#fff;border:1.5px solid #ffd966;border-radius:18px;padding:15px 20px}.btn2 b{font:600 18px/26px Poppins,sans-serif}.btn2 span{color:#bdebc9;font-size:14px}
+.btn2.centre{justify-content:center;font-weight:600}
 .btn2.mien{background:#ffd966;color:#062b17}.btn2.mien span{color:#0f4d2a}
 a:hover{filter:brightness(1.07)}a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .aide,footer{color:#a9cdb6;font-size:14px;line-height:21px}
